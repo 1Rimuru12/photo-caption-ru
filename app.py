@@ -16,13 +16,15 @@ st.write("Загрузи любое изображение — нейросет�
 def load_models():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     
+    # Модель описания изображений
     processor = BlipProcessor.from_pretrained("Salesforce/blip-image-captioning-base")
     caption_model = BlipForConditionalGeneration.from_pretrained(
         "Salesforce/blip-image-captioning-base"
     ).to(device)
     
+    # Модель перевода (исправленный способ)
     translator = pipeline(
-        "translation",
+        "translation_en_to_ru",
         model="Helsinki-NLP/opus-mt-en-ru",
         device=0 if device == "cuda" else -1
     )
